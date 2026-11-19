@@ -274,11 +274,12 @@
   width: 100%;
   max-width: 420px;
 }
+/* «стос» сповіщень: старіші трохи менші (без прозорості — текст лишається контрастним) */
 .push-stack .push:nth-child(2) {
-  opacity: 0.85;
+  transform: scale(0.97);
 }
 .push-stack .push:nth-child(3) {
-  opacity: 0.65;
+  transform: scale(0.94);
 }
 
 /* Розділи кроків (pinned-chapters) */
@@ -356,9 +357,22 @@
   gap: 48px;
   align-items: start;
 }
-.chapters.is-live .ch-step {
-  opacity: 0.45;
-  transition: opacity 0.3s ease;
+/* неактивні кроки — приглушений колір (контраст ≥ 4.5:1), а не прозорість */
+.chapters.is-live .ch-step h3 {
+  color: var(--mute);
+  transition: color 0.3s ease;
+}
+.chapters.is-live .ch-step .ch-n {
+  background: var(--bg);
+  color: var(--mute);
+  transition: background 0.3s ease, color 0.3s ease;
+}
+.chapters.is-live .ch-step.is-on h3 {
+  color: var(--ink);
+}
+.chapters.is-live .ch-step.is-on .ch-n {
+  background: var(--green-soft);
+  color: var(--green-ink);
 }
 .chapters.is-live .ch-step p {
   display: grid;
@@ -371,9 +385,6 @@
 .chapters.is-live .ch-step p > span {
   min-height: 0;
   overflow: hidden;
-}
-.chapters.is-live .ch-step.is-on {
-  opacity: 1;
 }
 .chapters.is-live .ch-step.is-on p {
   grid-template-rows: 1fr;
@@ -841,4 +852,30 @@
 @media (prefers-reduced-motion: reduce) {
   .radar-sweep, .blip { animation: none; }
   .blip { opacity: 0.8; }
+}
+
+/* Шапка лендінгу: «Увійти» поруч із реєстрацією */
+.site-auth {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+}
+.site-login {
+  display: inline-flex;
+  align-items: center;
+  min-height: 44px;
+  padding: 0 12px;
+  font-weight: 650;
+  color: var(--ink-2);
+}
+.site-login:hover {
+  color: var(--ink);
+}
+@media (max-width: 639px) {
+  .site-auth {
+    margin-left: auto;
+  }
+  .site-nav .site-auth .btn {
+    margin-left: 0;
+  }
 }

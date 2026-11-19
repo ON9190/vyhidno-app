@@ -45,7 +45,7 @@ export default async function ListingPage({ params }: Props) {
 
   return (
     <>
-      <Link href="/" className="backlink">
+      <Link href="/znakhidky" className="backlink">
         <Icon name="back" size={20} /> Знахідки
       </Link>
       <div className="page-head">
@@ -183,7 +183,7 @@ function LockedFresh() {
         <Link href="/pro" className="btn primary block">
           Відкрити з Pro
         </Link>
-        <Link href="/" className="btn ghost block">
+        <Link href="/znakhidky" className="btn ghost block">
           До знахідок
         </Link>
       </div>

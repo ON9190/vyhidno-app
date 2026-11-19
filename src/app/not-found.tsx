@@ -6,7 +6,7 @@ export default function NotFound() {
       <div className="card stack">
         <h1>Сторінку не знайдено</h1>
         <p className="muted">Можливо, оголошення вже зникло або посилання неправильне.</p>
-        <Link href="/" className="btn primary block">
+        <Link href="/znakhidky" className="btn primary block">
           До знахідок
         </Link>
       </div>

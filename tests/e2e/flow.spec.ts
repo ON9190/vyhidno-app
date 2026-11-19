@@ -95,7 +95,7 @@ test("повний сценарій: реєстрація → бажання →
 
 test("фільтри стрічки: категорія, пошук, регіон", async ({ page }, info) => {
   test.skip(!["phone-portrait", "desktop"].includes(info.project.name));
-  await page.goto("/");
+  await page.goto("/znakhidky");
   await page.getByRole("link", { name: "Процесори" }).click();
   await expect(page).toHaveURL(/cat=cpu/);
   const cards = page.getByTestId("deal-card");
@@ -103,7 +103,7 @@ test("фільтри стрічки: категорія, пошук, регіо�
   await page.getByRole("searchbox").fill("неіснуюча модель xyz");
   await page.getByRole("searchbox").press("Enter");
   await expect(page.getByText("Поки нічого не знайшли")).toBeVisible();
-  await page.goto("/");
+  await page.goto("/znakhidky");
   await page.getByLabel("Регіон").selectOption("lvivska");
   await expect(page).toHaveURL(/region=lvivska/);
 });

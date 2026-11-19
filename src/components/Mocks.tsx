@@ -31,7 +31,7 @@ export function PushMock({ l, when = "зараз", className = "" }: { l: Listin
 export function PhoneMock({ deals, at }: { deals: Listing[]; at: number }) {
   if (!deals.length) return null;
   return (
-    <div className="phone" aria-hidden="true">
+    <div className="phone" aria-hidden="true" inert>
       <div className="phone-screen">
         <PushMock l={deals[0]} when={ago(deals[0].posted_at, at)} className="push-drop" />
         <div className="phone-head">

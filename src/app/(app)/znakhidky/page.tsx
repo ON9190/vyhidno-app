@@ -31,7 +31,7 @@ export default async function FeedPage({ searchParams }: { searchParams: Promise
     const p = new URLSearchParams({ ...(cat !== "all" && { cat }), ...(region !== "all" && { region }), ...(q && { q }), ...patch });
     for (const [k, v] of [...p]) if (!v || v === "all" || (k === "page" && v === "1")) p.delete(k);
     const s = p.toString();
-    return s ? `/?${s}` : "/";
+    return s ? `/znakhidky?${s}` : "/znakhidky";
   };
 
   return (
@@ -55,7 +55,7 @@ export default async function FeedPage({ searchParams }: { searchParams: Promise
         ) : null}
       </div>
 
-      <form className="feed-tools" action="/" method="get" role="search">
+      <form className="feed-tools" action="/znakhidky" method="get" role="search">
         <div className="line">
           <label className="search">
             <span className="sr-only">Пошук моделі</span>

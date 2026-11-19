@@ -1,11 +1,11 @@
 import { test, expect, type Page } from "@playwright/test";
 import AxeBuilder from "@axe-core/playwright";
 
-const PAGES = ["/", "/ceny", "/ceny/rtx-3060", "/zbirka", "/pro", "/vkhid", "/reiestratsiia", "/bazhannia", "/profil", "/umovy", "/__deal__"];
+const PAGES = ["/znakhidky", "/ceny", "/ceny/rtx-3060", "/zbirka", "/pro", "/vkhid", "/reiestratsiia", "/bazhannia", "/profil", "/umovy", "/__deal__"];
 
 async function resolve(page: Page, path: string) {
   if (path !== "/__deal__") return path;
-  await page.goto("/");
+  await page.goto("/znakhidky");
   const href = await page.locator('[data-testid="deal-card"] a').first().getAttribute("href");
   return href!;
 }
@@ -86,7 +86,7 @@ for (const p of PAGES) {
 
 test("клавіатура: перехід до змісту і видимий фокус", async ({ page, isMobile }) => {
   test.skip(!!isMobile, "клавіатурна навігація — для настільних");
-  await page.goto("/");
+  await page.goto("/znakhidky");
   await page.keyboard.press("Tab");
   await expect(page.locator(".skip")).toBeFocused();
   await page.keyboard.press("Enter");

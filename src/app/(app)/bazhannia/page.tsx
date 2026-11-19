@@ -36,7 +36,7 @@ export default async function WishesPage({ searchParams }: { searchParams: Promi
               Мої бажання
             </h2>
             <span className="small muted num" data-testid="wish-usage">
-              {wishes.length} з {pro ? "∞" : limit}
+              {pro ? `${wishes.length} ${plural(wishes.length, "бажання", "бажання", "бажань")} · без обмежень` : `${wishes.length} з ${limit}`}
             </span>
           </div>
           {!pro ? (

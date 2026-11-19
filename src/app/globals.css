@@ -2113,3 +2113,35 @@ label.check {
     justify-content: center;
   }
 }
+
+/* Вхід через Google і нагадування гостю */
+.google-btn {
+  gap: 10px;
+}
+.or-divider {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+  color: var(--mute);
+  font-size: 13.5px;
+}
+.or-divider::before,
+.or-divider::after {
+  content: "";
+  flex: 1;
+  height: 1px;
+  background: var(--line);
+}
+.nudge {
+  display: none;
+  gap: 12px;
+}
+.nudge[open] {
+  display: grid;
+}
+.nudge h2 {
+  margin: 0;
+}
+.nudge p {
+  margin: 0 0 4px;
+}

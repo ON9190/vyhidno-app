@@ -1,4 +1,6 @@
 import Link from "next/link";
+import { GuestNudge } from "@/components/GuestNudge";
+import { googleEnabled } from "@/lib/google";
 import { LogoMark } from "@/components/Icon";
 import { currentUser } from "@/lib/auth";
 import "./site.css";
@@ -10,25 +12,31 @@ export default async function SiteLayout({ children }: { children: React.ReactNo
     <div className="site">
       <header className="site-nav">
         <div className="wrap site-nav-in">
-          <Link href="/radar" className="brand" aria-label="Вигідно — про сервіс">
+          <Link href="/" className="brand" aria-label="Вигідно — на головну">
             <LogoMark /> <span>Вигідно</span>
           </Link>
           <nav className="site-links" aria-label="Розділи сайту">
-            <Link href="/">Знахідки</Link>
+            <Link href="/znakhidky">Знахідки</Link>
             <Link href="/ceny">Ціни</Link>
             <Link href="/pro">Pro</Link>
           </nav>
           {user ? (
-            <Link href="/" className="btn primary sm">
+            <Link href="/znakhidky" className="btn primary sm">
               Відкрити знахідки
             </Link>
           ) : (
-            <Link href="/reiestratsiia" className="btn primary sm">
-              Створити акаунт
-            </Link>
+            <div className="site-auth">
+              <Link href="/vkhid" className="site-login">
+                Увійти
+              </Link>
+              <Link href="/reiestratsiia" className="btn primary sm">
+                Створити акаунт
+              </Link>
+            </div>
           )}
         </div>
       </header>
+      {!user ? <GuestNudge googleOn={googleEnabled()} /> : null}
       <main id="main" tabIndex={-1}>
         {children}
       </main>

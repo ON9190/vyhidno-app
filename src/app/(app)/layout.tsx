@@ -1,4 +1,6 @@
 import Link from "next/link";
+import { GuestNudge } from "@/components/GuestNudge";
+import { googleEnabled } from "@/lib/google";
 import { NavLinks, AdminNavLink } from "@/components/Nav";
 import { Icon, LogoMark } from "@/components/Icon";
 import { currentUser, isPro } from "@/lib/auth";
@@ -64,7 +66,7 @@ export default async function AppLayout({ children }: { children: React.ReactNod
         <div className="container">{children}</div>
         <footer className="container footer">
           <span className="copy">© {new Date().getFullYear()} Вигідно</span>
-          <Link href="/radar">Як це працює</Link>
+          <Link href="/">Як це працює</Link>
           <Link href="/ceny">Ціни на деталі</Link>
           <Link href="/pro">Pro</Link>
           <Link href="/umovy">Умови</Link>
@@ -72,6 +74,7 @@ export default async function AppLayout({ children }: { children: React.ReactNod
         </footer>
       </main>
 
+      {!user ? <GuestNudge googleOn={googleEnabled()} /> : null}
       <nav className="tabbar" aria-label="Розділи">
         <NavLinks variant="tabbar" />
       </nav>

@@ -49,7 +49,7 @@ test.describe("безпека HTTP", () => {
   test("відображений XSS у пошуку не виконується", async ({ page }) => {
     let fired = false;
     page.on("dialog", (d) => ((fired = true), d.dismiss()));
-    await page.goto(`/?q=${encodeURIComponent('"><script>alert(1)</script><img src=x onerror=alert(2)>')}`);
+    await page.goto(`/znakhidky?q=${encodeURIComponent('"><script>alert(1)</script><img src=x onerror=alert(2)>')}`);
     await page.waitForTimeout(500);
     expect(fired).toBe(false);
     expect(await page.locator("img[src=x]").count()).toBe(0);

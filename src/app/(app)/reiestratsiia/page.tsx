@@ -5,6 +5,8 @@ import { currentUser } from "@/lib/auth";
 import { safeNextPath } from "@/lib/security";
 import { AuthForm } from "@/components/AuthForm";
 import { LogoMark } from "@/components/Icon";
+import { GoogleButton, OrDivider } from "@/components/GoogleButton";
+import { googleEnabled } from "@/lib/google";
 
 export const metadata: Metadata = { title: "Реєстрація", robots: { index: false } };
 
@@ -19,6 +21,23 @@ export default async function RegisterPage({ searchParams }: { searchParams: Pro
           <h1>Створіть акаунт</h1>
           <p className="muted">Безкоштовно: 3 бажання зі сповіщеннями і підбір збірки.</p>
         </div>
+        {googleEnabled() ? (
+          <>
+            <GoogleButton next={next} />
+            <p className="tiny muted">
+              Продовжуючи з Google, ви погоджуєтеся з{" "}
+              <Link href="/umovy" className="link">
+                умовами
+              </Link>{" "}
+              і{" "}
+              <Link href="/pryvatnist" className="link">
+                політикою конфіденційності
+              </Link>
+              .
+            </p>
+            <OrDivider />
+          </>
+        ) : null}
         <AuthForm mode="register" next={next} />
         <p className="small muted">
           Вже є акаунт?{" "}
