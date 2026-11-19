@@ -5,6 +5,12 @@ import { PRICES } from "@/lib/plan";
 import { dateUk } from "@/lib/format";
 import { CheckoutButton } from "@/components/Checkout";
 import { Icon } from "@/components/Icon";
+import { DealCard } from "@/components/DealCard";
+import { now } from "@/lib/db";
+import { PLAN } from "@/lib/plan";
+import { hiddenFreshDeals } from "@/lib/listings";
+import { marketStats, topDeals } from "@/lib/insights";
+import { uah, plural } from "@/lib/format";
 
 export const metadata: Metadata = {
   title: "Вигідно Pro",
@@ -25,6 +31,11 @@ export default async function ProPage({ searchParams }: { searchParams: Promise<
   const pro = isPro(user);
   const yearMonthly = Math.round((PRICES.year.amount / 12) * 10) / 10;
   const saving = Math.round((1 - PRICES.year.amount / (PRICES.month.amount * 12)) * 100);
+  const at = now();
+  const stats = marketStats(at);
+  const fresh = hiddenFreshDeals(at - PLAN.free.feedDelayMs);
+  const [deal] = topDeals(at - PLAN.free.feedDelayMs, 1);
+  const payback = stats.avgSaving ? Math.round((stats.avgSaving / PRICES.year.amount) * 10) / 10 : 0;
 
   return (
     <div className="stack">
@@ -33,16 +44,75 @@ export default async function ProPage({ searchParams }: { searchParams: Promise<
           Дякуємо! Оплата пройшла, Pro активовано.
         </p>
       ) : null}
-      <section className="pro-hero">
-        <span className="kicker">Вигідно Pro</span>
-        <h1>Дізнавайтеся про знахідки першими</h1>
-        <p>Найвигідніші деталі на вторинному ринку продають за хвилини. Pro перевіряє оголошення кожні 5 хвилин і одразу надсилає сповіщення.</p>
-        {pro && user ? (
-          <p className="pill" data-testid="pro-status">
-            Pro активний до {dateUk(user.pro_until)}
-          </p>
+      <section className="pro-hero pro-hero-2" data-enter>
+        <div className="ph-text">
+          <span className="kicker">Вигідно Pro</span>
+          <h1>Знахідки без затримки</h1>
+          <p>Найвигідніші деталі продають швидко. Pro показує нові знахідки одразу і надсилає сповіщення протягом 5 хвилин, а не через годину.</p>
+          {pro && user ? (
+            <p className="pill" data-testid="pro-status">
+              Pro активний до {dateUk(user.pro_until)}
+            </p>
+          ) : fresh > 0 ? (
+            <p className="ph-fresh">
+              <span className="live-dot" aria-hidden="true" />
+              Зараз {fresh} {plural(fresh, "свіжа знахідка", "свіжі знахідки", "свіжих знахідок")} — лише в Pro
+            </p>
+          ) : null}
+        </div>
+        {deal ? (
+          <div className="speed" aria-labelledby="h-speed">
+            <h2 id="h-speed" className="speed-h">
+              Одна знахідка — два плани
+            </h2>
+            <div className="speed-card">
+              <DealCard l={deal} at={at} />
+            </div>
+            <ol className="speed-line">
+              <li>
+                <span className="sp-t num">0 хв</span>
+                <span className="sp-dot" aria-hidden="true" />
+                <span>Оголошення з&apos;явилося на сайті</span>
+              </li>
+              <li className="sp-pro">
+                <span className="sp-t num">5 хв</span>
+                <span className="sp-dot" aria-hidden="true" />
+                <span>
+                  <b>Pro</b> — сповіщення на телефон
+                </span>
+              </li>
+              <li className="sp-free">
+                <span className="sp-t num">60 хв</span>
+                <span className="sp-dot" aria-hidden="true" />
+                <span>
+                  <b>Безкоштовно</b> — знахідка з&apos;являється в стрічці
+                </span>
+              </li>
+            </ol>
+          </div>
         ) : null}
       </section>
+
+      {stats.avgSaving ? (
+        <section className="payback" aria-labelledby="h-payback">
+          <h2 id="h-payback" className="h2">
+            Pro окупається з першої знахідки
+          </h2>
+          <div className="pb-row">
+            <div className="pb-cell">
+              <span className="pb-label">Середня вигода знахідки за 30 днів</span>
+              <span className="pb-num num good">{uah(stats.avgSaving)}</span>
+            </div>
+            <span className="pb-vs" aria-hidden="true">
+              ≈ {String(payback).replace(".", ",")}×
+            </span>
+            <div className="pb-cell">
+              <span className="pb-label">Рік Pro</span>
+              <span className="pb-num num">{uah(PRICES.year.amount)}</span>
+            </div>
+          </div>
+        </section>
+      ) : null}
 
       <section className="plans" aria-label="Тарифи">
         <div className="plan best">

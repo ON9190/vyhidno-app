@@ -68,3 +68,22 @@ export function PriceChart({ points, mark, label }: { points: { day: number; med
     </figure>
   );
 }
+
+/** Маленька лінія тренду для плиток цін (декоративна, значення — у тексті поруч). */
+export function Sparkline({ points }: { points: { day: number; median: number }[] }) {
+  if (points.length < 2) return null;
+  const W = 240,
+    H = 48;
+  const v = points.map((p) => p.median);
+  const min = Math.min(...v),
+    max = Math.max(...v),
+    span = Math.max(1, max - min);
+  const d = points.map((p, i) => `${i ? "L" : "M"}${((i / (points.length - 1)) * W).toFixed(1)},${(4 + (1 - (p.median - min) / span) * (H - 8)).toFixed(1)}`).join(" ");
+  const down = v[v.length - 1] < v[0];
+  return (
+    <svg className={`spark ${down ? "down" : "up"}`} viewBox={`0 0 ${W} ${H}`} preserveAspectRatio="none" aria-hidden="true" focusable="false">
+      <path d={`${d} L${W},${H} L0,${H} Z`} className="spark-area" />
+      <path d={d} className="spark-line" />
+    </svg>
+  );
+}

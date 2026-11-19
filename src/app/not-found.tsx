@@ -2,7 +2,7 @@ import Link from "next/link";
 
 export default function NotFound() {
   return (
-    <div className="auth">
+    <main id="main" className="auth">
       <div className="card stack">
         <h1>Сторінку не знайдено</h1>
         <p className="muted">Можливо, оголошення вже зникло або посилання неправильне.</p>
@@ -10,6 +10,6 @@ export default function NotFound() {
           До знахідок
         </Link>
       </div>
-    </div>
+    </main>
   );
 }

@@ -7,3 +7,4 @@ playwright-report/
 !.env.example
 *.tsbuildinfo
 next-env.d.ts
+.taste-skill/
