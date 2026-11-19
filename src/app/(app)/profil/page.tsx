@@ -5,6 +5,7 @@ import { dateUk } from "@/lib/format";
 import { ProfileSettings } from "@/components/Profile";
 import { PushToggle } from "@/components/PushToggle";
 import { Icon } from "@/components/Icon";
+import { isAdmin } from "@/lib/admin";
 
 export const metadata: Metadata = { title: "Профіль", robots: { index: false } };
 
@@ -70,6 +71,14 @@ export default async function ProfilePage() {
               </span>
               <span aria-hidden="true">›</span>
             </Link>
+            {isAdmin(user) ? (
+              <Link href="/admin" className="model-link">
+                <span className="row">
+                  <Icon name="shield" size={20} /> Адмінка
+                </span>
+                <span aria-hidden="true">›</span>
+              </Link>
+            ) : null}
           </nav>
         </aside>
       </div>

@@ -106,6 +106,15 @@ CREATE TABLE IF NOT EXISTS payments (
   created_at INTEGER NOT NULL,
   updated_at INTEGER NOT NULL
 );
+
+CREATE TABLE IF NOT EXISTS admin_log (
+  id INTEGER PRIMARY KEY,
+  admin_email TEXT NOT NULL,
+  action TEXT NOT NULL,
+  target TEXT NOT NULL,
+  detail TEXT NOT NULL DEFAULT '',
+  created_at INTEGER NOT NULL
+);
 `;
 
 /* eslint-disable @typescript-eslint/no-explicit-any */
@@ -198,6 +207,9 @@ export function openDb(file = dbPath()): Db {
   const raw = new DatabaseSync(file);
   raw.exec("PRAGMA busy_timeout = 5000; PRAGMA journal_mode = WAL; PRAGMA foreign_keys = ON;");
   raw.exec(SCHEMA);
+  // Міграції для вже наявних баз: додаємо колонки, яких ще немає
+  const cols = new Set((raw.prepare("PRAGMA table_info(listings)").all() as { name: string }[]).map((c) => c.name));
+  if (!cols.has("hidden_at")) raw.exec("ALTER TABLE listings ADD COLUMN hidden_at INTEGER");
   return wrap(raw);
 }
 

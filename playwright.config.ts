@@ -34,6 +34,7 @@ export default defineConfig({
       DEMO_MODE: "1",
       INSECURE_COOKIES: "1",
       REGISTER_LIMIT_PER_HOUR: "1000",
+      ADMIN_EMAILS: "admin-desktop@e2e.test,admin-phone-portrait@e2e.test",
       VAPID_PUBLIC_KEY: process.env.VAPID_PUBLIC_KEY || "",
     },
   },

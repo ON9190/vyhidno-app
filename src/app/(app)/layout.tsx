@@ -1,9 +1,10 @@
 import Link from "next/link";
-import { NavLinks } from "@/components/Nav";
+import { NavLinks, AdminNavLink } from "@/components/Nav";
 import { Icon, LogoMark } from "@/components/Icon";
 import { currentUser, isPro } from "@/lib/auth";
 import { unreadCount } from "@/lib/notify";
 import { HideOn } from "@/components/HideOn";
+import { isAdmin } from "@/lib/admin";
 
 /** Оболонка застосунку: бічне меню, верхня панель, футер і нижня панель вкладок. */
 export default async function AppLayout({ children }: { children: React.ReactNode }) {
@@ -19,6 +20,7 @@ export default async function AppLayout({ children }: { children: React.ReactNod
         </Link>
         <nav className="stack-sm" aria-label="Розділи">
           <NavLinks variant="sidebar" />
+          {isAdmin(user) ? <AdminNavLink /> : null}
         </nav>
         <div className="grow" />
         {pro ? (

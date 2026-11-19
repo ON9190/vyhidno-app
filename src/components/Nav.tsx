@@ -30,3 +30,16 @@ export function NavLinks({ variant }: { variant: "tabbar" | "sidebar" }) {
     </>
   );
 }
+
+/** Пункт «Адмінка» в бічному меню (показується лише адміну — це вирішує сервер). */
+export function AdminNavLink() {
+  const path = usePathname() || "/";
+  return (
+    <Link href="/admin" className="navlink" aria-current={path === "/admin" ? "page" : undefined}>
+      <span className="ico-wrap">
+        <Icon name="shield" />
+      </span>
+      <span>Адмінка</span>
+    </Link>
+  );
+}

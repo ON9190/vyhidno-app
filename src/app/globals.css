@@ -662,6 +662,7 @@ p {
   transform: scale(0.97);
 }
 .chip[aria-current="true"],
+.chip[aria-current="page"],
 .chip[aria-pressed="true"],
 .chip.on {
   background: var(--navy);
@@ -1927,4 +1928,107 @@ label.check {
   .speed-card .thumb {
     display: none;
   }
+}
+
+/* ─────────────  Адмінка  ───────────── */
+.adm-tabs {
+  margin-bottom: 20px;
+}
+.adm-tiles {
+  display: grid;
+  grid-template-columns: repeat(auto-fill, minmax(min(100%, 220px), 1fr));
+  gap: 12px;
+}
+.adm-tile {
+  display: grid;
+  gap: 2px;
+  padding: 18px;
+  border-radius: var(--r-lg);
+  background: var(--card);
+  border: 1px solid var(--line);
+}
+.adm-label {
+  font-size: 13.5px;
+  color: var(--mute);
+}
+.adm-value {
+  font-size: 28px;
+  font-weight: 800;
+  letter-spacing: -0.02em;
+}
+.adm-warn {
+  background: var(--amber-soft);
+  border-color: #fcd34d;
+}
+.adm-search {
+  display: flex;
+  gap: 10px;
+}
+.adm-search .search {
+  flex: 1;
+}
+.adm-list {
+  display: grid;
+  gap: 8px;
+}
+.adm-row {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  justify-content: space-between;
+  gap: 10px 16px;
+  padding: 14px 16px;
+  border-radius: var(--r);
+  background: var(--card);
+  border: 1px solid var(--line);
+}
+.adm-main {
+  min-width: 0;
+  flex: 1 1 320px;
+}
+.adm-title {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 6px 10px;
+  font-weight: 700;
+  overflow-wrap: anywhere;
+}
+.adm-row .small {
+  overflow-wrap: anywhere;
+}
+.adm-actions {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 8px;
+}
+.adm-err {
+  color: var(--red-ink);
+  flex-basis: 100%;
+}
+.adm-seg {
+  display: inline-flex;
+  gap: 4px;
+  padding: 4px;
+  border-radius: 14px;
+  background: var(--line);
+  width: fit-content;
+}
+.adm-seg a {
+  display: inline-flex;
+  align-items: center;
+  min-height: 40px;
+  padding: 0 14px;
+  border-radius: 10px;
+  font-weight: 650;
+  color: var(--ink-2);
+}
+.adm-seg a[aria-current="page"] {
+  background: var(--card);
+  color: var(--ink);
+  box-shadow: 0 1px 3px rgba(15, 23, 42, 0.12);
+}
+.adm-table td {
+  vertical-align: middle;
 }

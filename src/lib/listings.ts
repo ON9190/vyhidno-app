@@ -20,6 +20,7 @@ export interface Listing {
   median_at_post: number | null;
   discount_pct: number | null;
   flag: "deal" | "normal" | "high" | "suspicious" | "unknown";
+  hidden_at?: number | null;
 }
 
 export const savingsOf = (l: Pick<Listing, "median_at_post" | "price">) => (l.median_at_post ? l.median_at_post - l.price : 0);
