@@ -66,6 +66,12 @@ export function ProfileSettings({ region }: { region: string }) {
           >
             <Icon name="logout" size={18} /> Вийти
           </button>
+        </div>
+        <div className="danger-zone">
+          <div>
+            <div className="h3">Видалення акаунта</div>
+            <p className="small muted">Назавжди прибирає бажання, сповіщення та історію підборів.</p>
+          </div>
           <button className="btn danger" onClick={() => dlg.current?.showModal()}>
             <Icon name="trash" size={18} /> Видалити акаунт
           </button>

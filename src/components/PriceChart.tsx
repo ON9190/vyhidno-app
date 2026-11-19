@@ -55,7 +55,12 @@ export function PriceChart({ points, mark, label }: { points: { day: number; med
       </svg>
       {mark ? (
         <figcaption className="tiny muted legend">
-          <span className="lg-dot" aria-hidden="true" /> це оголошення <span className="lg-line" aria-hidden="true" /> медіана ринку, згладжено за 7 днів
+          <span className="lg-item">
+            <span className="lg-dot" aria-hidden="true" /> це оголошення
+          </span>
+          <span className="lg-item">
+            <span className="lg-line" aria-hidden="true" /> медіана ринку за 7 днів
+          </span>
         </figcaption>
       ) : (
         <figcaption className="tiny muted">Медіана ринку, згладжено за 7 днів</figcaption>

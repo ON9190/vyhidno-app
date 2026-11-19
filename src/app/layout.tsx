@@ -7,6 +7,7 @@ import { Icon, LogoMark } from "@/components/Icon";
 import { currentUser, isPro } from "@/lib/auth";
 import { unreadCount } from "@/lib/notify";
 import { SwRegister } from "@/components/SwRegister";
+import { HideOn } from "@/components/HideOn";
 
 export const metadata: Metadata = {
   metadataBase: new URL(process.env.APP_ORIGIN || "http://localhost:3000"),
@@ -52,13 +53,15 @@ export default async function RootLayout({ children }: { children: React.ReactNo
                 <p className="muted tiny">Сповіщення кожні 5 хв</p>
               </div>
             ) : (
-              <div className="card navy stack-sm">
-                <div className="h3">Вигідно Pro</div>
-                <p className="muted small">Дізнавайтеся про знахідки першими.</p>
-                <Link href="/pro" className="btn primary sm">
-                  Спробувати
-                </Link>
-              </div>
+              <HideOn paths={["/pro"]}>
+                <div className="card navy stack-sm">
+                  <div className="h3">Вигідно Pro</div>
+                  <p className="muted small">Дізнавайтеся про знахідки першими.</p>
+                  <Link href="/pro" className="btn primary sm">
+                    Спробувати Pro
+                  </Link>
+                </div>
+              </HideOn>
             )}
           </aside>
 
@@ -73,16 +76,18 @@ export default async function RootLayout({ children }: { children: React.ReactNo
                 {unread ? <span className="dot">{unread > 9 ? "9+" : unread}</span> : null}
               </Link>
             ) : (
-              <Link href="/vkhid" className="btn ghost sm">
-                Увійти
-              </Link>
+              <HideOn paths={["/vkhid", "/reiestratsiia"]}>
+                <Link href="/vkhid" className="btn ghost sm">
+                  Увійти
+                </Link>
+              </HideOn>
             )}
           </header>
 
           <main id="main" className="main" tabIndex={-1}>
             <div className="container">{children}</div>
             <footer className="container footer">
-              <span>© {new Date().getFullYear()} Вигідно</span>
+              <span className="copy">© {new Date().getFullYear()} Вигідно</span>
               <Link href="/ceny">Ціни на деталі</Link>
               <Link href="/pro">Pro</Link>
               <Link href="/umovy">Умови</Link>

@@ -1591,3 +1591,147 @@ label.check {
   padding-top: 6px;
   padding-bottom: 6px;
 }
+
+/* ─────────────────────────  Полірування (листопад 2026)  ───────────────────────── */
+/* Суми не рвуться посередині: «2 000 ₴» завжди в один рядок */
+.num {
+  white-space: nowrap;
+}
+
+/* Оголошення: дії біля ціни, а не внизу сторінки */
+.price-hero .actions {
+  margin-top: 16px;
+}
+.btn.demo {
+  background: transparent;
+  border: 1px dashed var(--line-2);
+  color: var(--mute);
+  font-weight: 600;
+  opacity: 1;
+  cursor: default;
+}
+.more-link {
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+  min-height: 44px;
+  margin-top: 6px;
+  font-weight: 650;
+  color: var(--green-ink);
+}
+.more-link span {
+  transition: transform 0.18s cubic-bezier(0.2, 0.8, 0.2, 1);
+}
+.more-link:hover span {
+  transform: translateX(3px);
+}
+.legend {
+  gap: 6px 18px;
+}
+.lg-item {
+  display: inline-flex;
+  align-items: center;
+  gap: 8px;
+}
+.lg-line {
+  margin-left: 0;
+}
+
+/* Ціни: плитки моделей реагують так само, як картки знахідок */
+.model-link {
+  transition:
+    border-color 0.18s,
+    box-shadow 0.2s,
+    transform 0.2s cubic-bezier(0.2, 0.8, 0.2, 1);
+}
+.model-link:hover {
+  border-color: transparent;
+  box-shadow: var(--shadow-lg);
+  transform: translateY(-2px);
+}
+
+/* Порівняння планів на телефоні: рядок-картка замість таблиці, що не влазить */
+@media (max-width: 560px) {
+  .compare thead {
+    position: absolute;
+    width: 1px;
+    height: 1px;
+    overflow: hidden;
+    clip: rect(0 0 0 0);
+  }
+  .compare tr {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 2px 12px;
+    padding: 12px 0;
+    border-bottom: 1px solid var(--line);
+  }
+  .compare th,
+  .compare td {
+    display: block;
+    padding: 0;
+    border: 0;
+  }
+  .compare .row-head {
+    grid-column: 1 / -1;
+    margin-bottom: 4px;
+  }
+  .compare td::before {
+    content: attr(data-label);
+    display: block;
+    font-size: 11.5px;
+    font-weight: 700;
+    letter-spacing: 0.05em;
+    text-transform: uppercase;
+    color: var(--mute);
+  }
+}
+
+/* Профіль: видалення акаунта окремо від звичайних дій */
+.danger-zone {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  justify-content: space-between;
+  gap: 12px 20px;
+  margin-top: 20px;
+  padding-top: 18px;
+  border-top: 1px solid var(--line);
+}
+.danger-zone p {
+  margin-top: 2px;
+}
+
+/* Футер: одна базова лінія */
+.footer {
+  align-items: center;
+}
+.footer .copy {
+  min-height: 32px;
+  display: inline-flex;
+  align-items: center;
+}
+@media (max-width: 560px) {
+  .footer .copy {
+    flex-basis: 100%;
+  }
+}
+/* Оголошення на десктопі: ціна й продавець ліворуч, графік праворуч на два ряди, поради внизу на всю ширину */
+@media (min-width: 900px) {
+  .detail > .chart-card {
+    grid-row: span 2;
+    align-self: stretch;
+    display: flex;
+    flex-direction: column;
+  }
+  .chart-card .more-link {
+    margin-top: auto;
+  }
+  .detail > .tips {
+    grid-column: 1 / -1;
+  }
+}
+.kv.range {
+  margin-top: 12px;
+  font-size: 14.5px;
+}

@@ -79,8 +79,8 @@ export default async function ProPage({ searchParams }: { searchParams: Promise<
                   <th scope="row" className="h3 row-head">
                     {a}
                   </th>
-                  <td>{b}</td>
-                  <td>{c}</td>
+                  <td data-label="Безкоштовно">{b}</td>
+                  <td data-label="Pro">{c}</td>
                 </tr>
               ))}
             </tbody>

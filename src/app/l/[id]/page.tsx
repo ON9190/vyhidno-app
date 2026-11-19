@@ -76,13 +76,46 @@ export default async function ListingPage({ params }: Props) {
             Медіана {l.condition === "used" ? "б/у" : "нових"} за 30 днів: <b className="num">{uah(current.median)}</b> · {current.count} оголошень
           </p>
           {gone(l.gone_at)}
+          <div className="actions">
+            {url ? (
+              <a className="btn primary" href={url} target="_blank" rel="noopener noreferrer nofollow">
+                Відкрити оголошення <Icon name="external" size={18} />
+              </a>
+            ) : (
+              <span className="btn demo" aria-disabled="true" title="Демо-дані: оригінального оголошення немає">
+                Демо: без посилання
+              </span>
+            )}
+            {m ? (
+              <Link className="btn ghost" href={`/bazhannia?model=${m.id}&max=${Math.round(l.price / 100) * 100}`}>
+                <Icon name="heart" size={18} /> Стежити за ціною
+              </Link>
+            ) : null}
+          </div>
         </section>
 
-        <section className="card" aria-labelledby="h-chart">
+        <section className="card chart-card" aria-labelledby="h-chart">
           <h2 id="h-chart" className="h3">
             Ціна моделі, 30 днів
           </h2>
           <PriceChart points={history} mark={{ day: Math.min(l.posted_at, at), price: l.price }} label={`Медіана цін ${m?.name ?? ""}`} />
+          {history.length ? (
+            <dl className="kv range">
+              <div>
+                <dt>Найнижча медіана за 30 днів</dt>
+                <dd className="num">{uah(Math.min(...history.map((h) => h.median)))}</dd>
+              </div>
+              <div>
+                <dt>Найвища медіана за 30 днів</dt>
+                <dd className="num">{uah(Math.max(...history.map((h) => h.median)))}</dd>
+              </div>
+            </dl>
+          ) : null}
+          {m ? (
+            <Link className="more-link" href={`/ceny/${m.id}`}>
+              Усі ціни на {m.name} <span aria-hidden="true">→</span>
+            </Link>
+          ) : null}
         </section>
 
         <section className="card" aria-labelledby="h-seller">
@@ -111,7 +144,7 @@ export default async function ListingPage({ params }: Props) {
           </dl>
         </section>
 
-        <section className={`card ${l.flag === "suspicious" ? "" : "soft"}`} aria-labelledby="h-tips">
+        <section className={`card tips ${l.flag === "suspicious" ? "" : "soft"}`} aria-labelledby="h-tips">
           <h2 id="h-tips" className="h3 row">
             <Icon name="shield" size={20} /> Як купити безпечно
           </h2>
@@ -128,27 +161,6 @@ export default async function ListingPage({ params }: Props) {
           </ul>
         </section>
 
-        <div className="actions span">
-          {url ? (
-            <a className="btn primary" href={url} target="_blank" rel="noopener noreferrer nofollow">
-              Відкрити оголошення <Icon name="external" size={18} />
-            </a>
-          ) : (
-            <span className="btn primary" aria-disabled="true" title="Демо-дані: оригінального оголошення немає">
-              Демо-оголошення — посилання немає
-            </span>
-          )}
-          {m ? (
-            <Link className="btn ghost" href={`/bazhannia?model=${m.id}&max=${Math.round(l.price / 100) * 100}`}>
-              <Icon name="heart" size={18} /> Стежити за {m.name.split(" ").slice(0, 3).join(" ")}
-            </Link>
-          ) : null}
-          {m ? (
-            <Link className="btn ghost span-link" href={`/ceny/${m.id}`}>
-              <Icon name="chart" size={18} /> Усі ціни на модель
-            </Link>
-          ) : null}
-        </div>
       </div>
     </>
   );
