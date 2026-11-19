@@ -2032,3 +2032,84 @@ label.check {
 .adm-table td {
   vertical-align: middle;
 }
+
+/* Бажання: уся картка веде до збігів, кнопка видалення — поверх посилання */
+.wish {
+  position: relative;
+  transition:
+    box-shadow 0.2s,
+    transform 0.2s cubic-bezier(0.2, 0.8, 0.2, 1),
+    border-color 0.2s;
+}
+.wish:hover {
+  box-shadow: var(--shadow-lg);
+  border-color: transparent;
+  transform: translateY(-2px);
+}
+.wish-link::after {
+  content: "";
+  position: absolute;
+  inset: 0;
+  border-radius: inherit;
+}
+.wish-link:focus-visible {
+  outline: none;
+}
+.wish:has(.wish-link:focus-visible) {
+  outline: 3px solid var(--focus);
+  outline-offset: 2px;
+}
+.wish > :last-child {
+  position: relative;
+  z-index: 1;
+}
+.wish-side {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  pointer-events: none; /* кліки проходять до посилання картки… */
+}
+.wish-side .iconbtn {
+  pointer-events: auto; /* …крім кнопки видалення */
+}
+/* «Переглянути» — зелена кнопка; клік іде по всій картці (посилання розтягнуте) */
+.wish-go {
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+  min-height: 44px;
+  padding: 0 16px;
+  border-radius: 12px;
+  background: var(--green);
+  color: var(--on-green);
+  font-weight: 750;
+  font-size: 15px;
+  white-space: nowrap;
+  pointer-events: none;
+  transition:
+    background 0.15s,
+    box-shadow 0.18s;
+}
+.wish:hover .wish-go {
+  background: #1fb455;
+  box-shadow: 0 6px 16px rgba(34, 197, 94, 0.28);
+}
+.wish-arrow {
+  transition: transform 0.18s cubic-bezier(0.2, 0.8, 0.2, 1);
+}
+.wish:hover .wish-arrow {
+  transform: translateX(3px);
+}
+@media (max-width: 560px) {
+  .wish {
+    grid-template-columns: 48px 1fr;
+  }
+  .wish-side {
+    grid-column: 1 / -1;
+    justify-content: space-between;
+  }
+  .wish-go {
+    flex: 1;
+    justify-content: center;
+  }
+}

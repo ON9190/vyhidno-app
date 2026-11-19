@@ -4,6 +4,7 @@ import { getModel, REGION_IDS, MODEL_BY_ID } from "./catalog";
 import { PLAN } from "./plan";
 import { isPro, type User } from "./auth";
 import { uah } from "./format";
+import type { Listing } from "./listings";
 
 export interface Wish {
   id: number;
@@ -36,6 +37,21 @@ export function listWishes(userId: number): (Wish & { matches: number; best: num
        FROM wishes w WHERE w.user_id = @uid ORDER BY w.created_at DESC`
     )
     .all({ uid: userId, since: now() - 7 * DAY }) as (Wish & { matches: number; best: number | null })[];
+}
+
+/**
+ * Оголошення, що підходять під бажання (ті самі умови, що й лічильник у listWishes), від найдешевшого.
+ * visibleBefore — затримка безкоштовного плану: свіжіші оголошення лише рахуємо (hidden), але не показуємо.
+ */
+export function wishMatches(userId: number, wishId: number, visibleBefore: number, limit = 60) {
+  const w = db().prepare("SELECT * FROM wishes WHERE id = ? AND user_id = ?").get(wishId, userId) as Wish | undefined;
+  if (!w) return null; // чуже або неіснуюче бажання — як «не знайдено»
+  const where = `model_id = @model AND gone_at IS NULL AND posted_at >= @since AND price <= @max AND flag != 'suspicious'
+    AND (@cond = 'any' OR condition = @cond) AND (@region = 'all' OR region = @region)`;
+  const p = { model: w.model_id, since: now() - 7 * DAY, max: w.max_price, cond: w.condition, region: w.region, vb: visibleBefore, limit };
+  const items = db().prepare(`SELECT * FROM listings WHERE ${where} AND posted_at <= @vb ORDER BY price ASC, posted_at DESC LIMIT @limit`).all(p) as Listing[];
+  const hidden = (db().prepare(`SELECT COUNT(*) n FROM listings WHERE ${where} AND posted_at > @vb`).get(p) as { n: number }).n;
+  return { wish: w, items, hidden };
 }
 
 export function countWishes(userId: number) {

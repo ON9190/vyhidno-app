@@ -50,7 +50,11 @@ export default async function WishesPage({ searchParams }: { searchParams: Promi
                   <li key={w.id} className="wish">
                     <Thumb modelId={w.model_id} />
                     <div>
-                      <div className="h3">{m.name}</div>
+                      <div className="h3">
+                        <Link href={`/bazhannia/${w.id}`} className="wish-link">
+                          {m.name}
+                        </Link>
+                      </div>
                       <div className="small muted">
                         до {uah(w.max_price)} · {w.condition === "any" ? "б/у і нові" : w.condition === "used" ? "б/у" : "нові"} · {regionName(w.region)}
                       </div>
@@ -63,9 +67,17 @@ export default async function WishesPage({ searchParams }: { searchParams: Promi
                           <span className="pill grey">поки немає</span>
                         )}
                         {w.best ? <span className="muted">найдешевше: {uah(w.best)}</span> : null}
+
                       </div>
                     </div>
-                    <DeleteWish id={w.id} name={m.name} />
+                    <div className="wish-side">
+                      {w.matches ? (
+                        <span className="wish-go" aria-hidden="true">
+                          Переглянути <span className="wish-arrow">→</span>
+                        </span>
+                      ) : null}
+                      <DeleteWish id={w.id} name={m.name} />
+                    </div>
                   </li>
                 );
               })}

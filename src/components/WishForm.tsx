@@ -13,6 +13,9 @@ export function WishForm({ preset, full = false, limit = 3 }: { preset?: { model
   const [err, setErr] = useState<{ msg: string; field?: string } | null>(null);
   const [ok, setOk] = useState(false);
   const formRef = useRef<HTMLFormElement>(null);
+  const presetModel = MODELS.find((m) => m.id === preset?.modelId);
+  const [cat, setCat] = useState<string>(presetModel?.category ?? "");
+  const [model, setModel] = useState<string>(presetModel?.id ?? "");
 
   async function onSubmit(e: React.FormEvent<HTMLFormElement>) {
     e.preventDefault();
@@ -29,6 +32,7 @@ export function WishForm({ preset, full = false, limit = 3 }: { preset?: { model
       });
       setOk(true);
       formRef.current?.reset();
+      setModel("");
       router.refresh();
     } catch (e) {
       const a = e as ApiError;
@@ -58,21 +62,49 @@ export function WishForm({ preset, full = false, limit = 3 }: { preset?: { model
   return (
     <form ref={formRef} className="stack" onSubmit={onSubmit} noValidate data-testid="wish-form">
       <div className="field">
+        <label className="label" htmlFor={`${id}-c`}>
+          Категорія
+        </label>
+        <select
+          id={`${id}-c`}
+          className="select"
+          value={cat}
+          onChange={(e) => {
+            setCat(e.target.value);
+            setModel("");
+          }}
+        >
+          <option value="" disabled>
+            Оберіть категорію
+          </option>
+          {CATEGORIES.map((c) => (
+            <option key={c.id} value={c.id}>
+              {c.name}
+            </option>
+          ))}
+        </select>
+      </div>
+      <div className="field">
         <label className="label" htmlFor={`${id}-m`}>
           Модель
         </label>
-        <select id={`${id}-m`} name="modelId" className="select" required defaultValue={preset?.modelId ?? ""} aria-invalid={err?.field === "modelId" || undefined}>
+        <select
+          id={`${id}-m`}
+          name="modelId"
+          className="select"
+          required
+          disabled={!cat}
+          value={model}
+          onChange={(e) => setModel(e.target.value)}
+          aria-invalid={err?.field === "modelId" || undefined}
+        >
           <option value="" disabled>
-            Оберіть модель
+            {cat ? "Оберіть модель" : "Спершу оберіть категорію"}
           </option>
-          {CATEGORIES.map((c) => (
-            <optgroup key={c.id} label={c.name}>
-              {MODELS.filter((m) => m.category === c.id).map((m) => (
-                <option key={m.id} value={m.id}>
-                  {m.name}
-                </option>
-              ))}
-            </optgroup>
+          {MODELS.filter((m) => m.category === cat).map((m) => (
+            <option key={m.id} value={m.id}>
+              {m.name}
+            </option>
           ))}
         </select>
       </div>

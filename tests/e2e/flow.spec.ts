@@ -23,11 +23,12 @@ test("повний сценарій: реєстрація → бажання →
 
   // Бажання: додати, побачити, ліміт
   const form = page.getByTestId("wish-form");
-  for (const [model, price] of [
-    ["rtx-3060", "8000"],
-    ["rx-6600", "5500"],
-    ["ryzen-5-5600", "3200"],
+  for (const [cat, model, price] of [
+    ["gpu", "rtx-3060", "8000"],
+    ["gpu", "rx-6600", "5500"],
+    ["cpu", "ryzen-5-5600", "3200"],
   ]) {
+    await form.getByLabel("Категорія").selectOption(cat);
     await form.getByLabel("Модель").selectOption(model);
     await form.getByLabel("Максимальна ціна").fill(price);
     await form.getByRole("button", { name: "Додати бажання" }).click();
