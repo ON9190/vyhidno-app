@@ -229,7 +229,7 @@
   align-items: start;
   padding: 12px 14px;
   border-radius: 20px;
-  background: color-mix(in srgb, #fff 92%, transparent);
+  background: var(--push-bg);
   backdrop-filter: blur(16px);
   box-shadow: 0 12px 30px -10px rgba(15, 23, 42, 0.3), 0 0 0 1px rgba(15, 23, 42, 0.06);
   text-align: left;
@@ -395,7 +395,7 @@
   height: min(560px, calc(100svh - var(--padt) - var(--padb)));
   border-radius: 28px;
   background:
-    radial-gradient(90% 80% at 80% 0%, #e7f8ee 0%, transparent 60%),
+    radial-gradient(90% 80% at 80% 0%, var(--frame-glow) 0%, transparent 60%),
     var(--bg);
   overflow: hidden;
 }
@@ -472,7 +472,7 @@
 .mock-seg .on {
   background: var(--card);
   color: var(--ink);
-  box-shadow: 0 1px 3px rgba(15, 23, 42, 0.12);
+  box-shadow: var(--seg-shadow);
 }
 .mock-btn {
   display: flex;
@@ -709,7 +709,7 @@
   position: relative;
   overflow: hidden;
   background:
-    radial-gradient(60% 70% at 78% 40%, #dcfce7 0%, transparent 62%),
+    radial-gradient(60% 70% at 78% 40%, var(--hero-glow) 0%, transparent 62%),
     var(--bg);
 }
 .hero-visual {
@@ -739,12 +739,18 @@
   position: absolute;
   inset: 1%;
   border-radius: 50%;
-  background: conic-gradient(from 0deg, color-mix(in srgb, var(--green) 34%, transparent), transparent 70deg);
+  background: conic-gradient(from 0deg, color-mix(in srgb, var(--green) var(--sweep, 34%), transparent), transparent 70deg);
   mask: radial-gradient(circle, #000 0 69%, transparent 70%);
-  animation: sweep 3.6s linear 3 both;
+  /* 3 оберти (10,8 с), потім промінь плавно гасне — у спокої лише кільця й сигнали */
+  animation:
+    sweep 3.6s linear 3 both,
+    sweep-out 0.8s ease-out 10.8s forwards;
 }
 @keyframes sweep {
   to { rotate: 360deg; }
+}
+@keyframes sweep-out {
+  to { opacity: 0; }
 }
 .blip {
   position: absolute;
@@ -794,9 +800,9 @@
   stroke-linejoin: round;
 }
 .spark.down .spark-line { stroke: var(--green); }
-.spark.up .spark-line { stroke: var(--navy); }
+.spark.up .spark-line { stroke: var(--chart-line); }
 .spark.down .spark-area { fill: color-mix(in srgb, var(--green) 12%, transparent); }
-.spark.up .spark-area { fill: color-mix(in srgb, var(--navy) 7%, transparent); }
+.spark.up .spark-area { fill: color-mix(in srgb, var(--chart-line) 10%, transparent); }
 
 /* Pro: більші картки */
 .pc-card {
@@ -850,7 +856,8 @@
   }
 }
 @media (prefers-reduced-motion: reduce) {
-  .radar-sweep, .blip { animation: none; }
+  .radar-sweep { display: none; }
+  .blip { animation: none; }
   .blip { opacity: 0.8; }
 }
 
@@ -876,6 +883,18 @@
     margin-left: auto;
   }
   .site-nav .site-auth .btn {
+    margin-left: 0;
+  }
+}
+.site-nav .theme-toggle {
+  margin-left: 4px;
+}
+@media (max-width: 639px) {
+  .site-nav .theme-toggle {
+    margin-left: auto;
+  }
+  .site-nav .theme-toggle + .site-auth,
+  .site-nav .theme-toggle + .btn {
     margin-left: 0;
   }
 }

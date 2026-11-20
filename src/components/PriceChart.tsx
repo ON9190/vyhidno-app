@@ -31,8 +31,8 @@ export function PriceChart({ points, mark, label }: { points: { day: number; med
       <svg className="chart" viewBox={`0 0 ${W} ${H}`} role="img" aria-label={`${label}. Остання медіана ${uah(last.median)}.`}>
         <defs>
           <linearGradient id="area" x1="0" y1="0" x2="0" y2="1">
-            <stop offset="0" stopColor="#0B1B33" stopOpacity="0.14" />
-            <stop offset="1" stopColor="#0B1B33" stopOpacity="0" />
+            <stop offset="0" style={{ stopColor: "var(--chart-line)" }} stopOpacity="0.14" />
+            <stop offset="1" style={{ stopColor: "var(--chart-line)" }} stopOpacity="0" />
           </linearGradient>
         </defs>
         {ticks.map((t) => (

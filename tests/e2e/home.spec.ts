@@ -41,3 +41,33 @@ test("гість: нагадування про реєстрацію після 
   await page.goto("/znakhidky"); // одразу після «Пізніше» не набридає
   await expect(page.getByRole("dialog")).toBeHidden();
 });
+
+test("темна тема: головні сторінки без проблем контрасту", async ({ browser }, info) => {
+  test.skip(!["desktop", "phone-portrait"].includes(info.project.name));
+  const ctx = await browser.newContext({ ...info.project.use, colorScheme: "dark", reducedMotion: "reduce" });
+  const page = await ctx.newPage();
+  for (const path of ["/", "/znakhidky", "/ceny/rtx-3060", "/pro", "/vkhid"]) {
+    await page.goto(path);
+    await page.waitForLoadState("networkidle");
+    expect(await page.evaluate(() => getComputedStyle(document.body).backgroundColor), `темне тло ${path}`).not.toBe("rgb(244, 246, 250)");
+    const axe = await new AxeBuilder({ page }).withTags(["wcag2aa"]).withRules(["color-contrast"]).analyze();
+    expect(axe.violations.map((v) => `${path} ${v.id}: ${v.nodes.slice(0, 4).map((n) => n.target.join(" ")).join(" | ")}`)).toEqual([]);
+  }
+  await ctx.close();
+});
+
+test("перемикач теми: система → світла → темна, вибір зберігається", async ({ page }, info) => {
+  test.skip(info.project.name !== "desktop");
+  await page.goto("/znakhidky");
+  const html = page.locator("html");
+  await expect(html).not.toHaveAttribute("data-theme");
+  const toggle = page.getByRole("button", { name: /^Тема:/ });
+  await toggle.click();
+  await expect(html).toHaveAttribute("data-theme", "light");
+  await toggle.click();
+  await expect(html).toHaveAttribute("data-theme", "dark");
+  await page.reload();
+  await expect(html).toHaveAttribute("data-theme", "dark"); // сервер віддав одразу темну — без спалаху
+  await page.getByRole("button", { name: /^Тема:/ }).click();
+  await expect(html).not.toHaveAttribute("data-theme");
+});

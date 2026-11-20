@@ -7,12 +7,15 @@ import { currentUser, isPro } from "@/lib/auth";
 import { unreadCount } from "@/lib/notify";
 import { HideOn } from "@/components/HideOn";
 import { isAdmin } from "@/lib/admin";
+import { ThemeToggle } from "@/components/ThemeToggle";
+import { currentTheme } from "@/lib/theme";
 
 /** Оболонка застосунку: бічне меню, верхня панель, футер і нижня панель вкладок. */
 export default async function AppLayout({ children }: { children: React.ReactNode }) {
   const user = await currentUser();
   const unread = user ? unreadCount(user.id) : 0;
   const pro = isPro(user);
+  const theme = await currentTheme();
 
   return (
     <div className="shell">
@@ -48,6 +51,7 @@ export default async function AppLayout({ children }: { children: React.ReactNod
           <LogoMark /> <span>Вигідно</span>
         </Link>
         <div className="spacer" />
+        <ThemeToggle initial={theme} />
         {user ? (
           <Link href="/spovishchennia" className="iconbtn" aria-label={unread ? `Сповіщення: ${unread} нових` : "Сповіщення"}>
             <Icon name="bell" />

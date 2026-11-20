@@ -2,6 +2,7 @@ import type { Metadata, Viewport } from "next";
 import { headers } from "next/headers";
 import "./globals.css";
 import { SwRegister } from "@/components/SwRegister";
+import { currentTheme } from "@/lib/theme";
 
 export const metadata: Metadata = {
   metadataBase: new URL(process.env.APP_ORIGIN || "http://localhost:3000"),
@@ -17,14 +18,18 @@ export const viewport: Viewport = {
   width: "device-width",
   initialScale: 1,
   viewportFit: "cover",
-  themeColor: "#F4F6FA",
+  themeColor: [
+    { media: "(prefers-color-scheme: light)", color: "#F4F6FA" },
+    { media: "(prefers-color-scheme: dark)", color: "#0A111E" },
+  ],
 };
 
 export default async function RootLayout({ children }: { children: React.ReactNode }) {
   const nonce = (await headers()).get("x-nonce") ?? undefined;
+  const theme = await currentTheme();
 
   return (
-    <html lang="uk">
+    <html lang="uk" data-theme={theme === "system" ? undefined : theme}>
       <body>
         <a href="#main" className="skip">
           Перейти до змісту
